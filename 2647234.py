@@ -6,9 +6,6 @@ import streamlit as st
 import sqlite3
 import io
 
-# --------------------------------------------------
-# 1. STREAMLIT PAGE CONFIGURATION
-# --------------------------------------------------
 
 st.set_page_config(
     page_title="Student Dashboard",
@@ -19,9 +16,6 @@ st.title("Student Stat Dashboard")
 st.header("Student Performance Overview")
 
 
-# --------------------------------------------------
-# 2. DATABASE CONNECTION AND TABLE CREATION
-# --------------------------------------------------
 
 conn = sqlite3.connect(
     "student_performance.db",
@@ -49,9 +43,7 @@ CREATE TABLE IF NOT EXISTS student (
 conn.commit()
 
 
-# --------------------------------------------------
-# 3. INSERT CSV RECORDS INTO SQLITE DATABASE
-# --------------------------------------------------
+
 
 df_csv = pd.read_csv("StudentPerformanceFactors.csv")
 
@@ -110,9 +102,6 @@ if count == 0:
     conn.commit()
 
 
-# --------------------------------------------------
-# 4. READ DATA FROM SQLITE DATABASE
-# --------------------------------------------------
 
 def get_students():
 
@@ -125,9 +114,7 @@ def get_students():
 df = get_students()
 
 
-# --------------------------------------------------
-# 5. SIDEBAR FILTERS
-# --------------------------------------------------
+
 
 st.sidebar.header("Filters")
 
@@ -156,9 +143,7 @@ motivation_filter = st.sidebar.multiselect(
 )
 
 
-# --------------------------------------------------
-# 6. FILTER DATA
-# --------------------------------------------------
+
 
 filtered_df = df[
     (df["gender"].isin(gender_filter)) &
@@ -167,10 +152,6 @@ filtered_df = df[
     (df["motivation_level"].isin(motivation_filter))
 ]
 
-
-# --------------------------------------------------
-# 7. DISPLAY PERFORMANCE METRICS
-# --------------------------------------------------
 
 st.subheader("Student Performance Metrics")
 
@@ -197,9 +178,7 @@ col4.metric(
 )
 
 
-# --------------------------------------------------
-# 8. MATPLOTLIB VISUALIZATIONS
-# --------------------------------------------------
+
 
 st.subheader("Student Performance Visualizations")
 
@@ -291,9 +270,7 @@ with col2:
     plt.close(fig)
 
 
-# --------------------------------------------------
-# 9. PARENTAL INVOLVEMENT SUMMARY
-# --------------------------------------------------
+
 
 st.subheader("Average Exam Scores by Parental Involvement")
 
@@ -307,9 +284,7 @@ st.dataframe(
 )
 
 
-# --------------------------------------------------
-# 10. NUMPY AND PANDAS DATA ANALYSIS
-# --------------------------------------------------
+
 
 st.header("Data Analysis")
 
@@ -415,9 +390,6 @@ st.dataframe(
 )
 
 
-# --------------------------------------------------
-# 11. DOWNLOAD FILTERED DATASET
-# --------------------------------------------------
 
 st.subheader("Download Student Data")
 
@@ -433,10 +405,6 @@ st.download_button(
 )
 
 
-# --------------------------------------------------
-# 12. DATABASE CRUD OPERATIONS
-# --------------------------------------------------
-
 st.header("Student Database Management")
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
@@ -447,10 +415,6 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "Search Student"
 ])
 
-
-# --------------------------------------------------
-# CREATE: ADD STUDENT
-# --------------------------------------------------
 
 with tab1:
 
@@ -552,9 +516,6 @@ with tab1:
             )
 
 
-# --------------------------------------------------
-# READ: VIEW ALL STUDENTS
-# --------------------------------------------------
 
 with tab2:
 
@@ -569,10 +530,6 @@ with tab2:
 
     st.write("Total Students:", len(students))
 
-
-# --------------------------------------------------
-# UPDATE: MODIFY STUDENT
-# --------------------------------------------------
 
 with tab3:
 
@@ -703,9 +660,6 @@ with tab3:
         st.warning("Student ID not found.")
 
 
-# --------------------------------------------------
-# DELETE: REMOVE STUDENT
-# --------------------------------------------------
 
 with tab4:
 
@@ -739,9 +693,6 @@ with tab4:
                 st.error("Student ID not found.")
 
 
-# --------------------------------------------------
-# SEARCH: FIND STUDENT
-# --------------------------------------------------
 
 with tab5:
 
@@ -799,8 +750,5 @@ with tab5:
                 )
 
 
-# --------------------------------------------------
-# 13. CLOSE DATABASE CONNECTION
-# --------------------------------------------------
 
 conn.close()
